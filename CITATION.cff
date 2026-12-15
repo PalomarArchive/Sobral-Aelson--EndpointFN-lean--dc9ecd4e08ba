@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using the mathematical results in this formalization."
+type: software
+title: "EndpointFN"
+version: "0.1.0"
+authors:
+  - name: "EndpointFN contributors"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations"
+  authors:
+    - family-names: "Sobral"
+      given-names: "Aelson"
+    - family-names: "Teixeira"
+      given-names: "Eduardo V."
+  journal: "arXiv preprint arXiv:2609.16326"
+  year: 2026
+  url: "https://arxiv.org/abs/2609.16326"
