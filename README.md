@@ -1,13 +1,16 @@
-# EndpointFN
+# Endpoint differentiability moduli, in Lean 4
 
-**[arXiv:2609.16326](https://arxiv.org/abs/2609.16326) · [Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations](https://arxiv.org/pdf/2609.16326)**  
-Aelson Sobral and Eduardo V. Teixeira · Submitted 14 September 2026
+This repository contains a Lean 4 formalization, built on [Mathlib](https://github.com/leanprover-community/mathlib4), of the main results in Sections 2–7 of
 
-[![Lean build and audit](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/lean.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/lean.yml) [![PALOMAR verification](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/palomar.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/palomar.yml)
+> Aelson Sobral and Eduardo V. Teixeira, *Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations*, <https://arxiv.org/abs/2609.16326>, 2026.
 
-[Blueprint (PDF)](docs/blueprint.pdf) · [Dependency graph (HTML)](docs/dependencies.html) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md) · [Proof sources](NOTICE.md)
+[![Lean build and audit](https://github.com/Sobral-Aelson/EndpointFN-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-lean/actions/workflows/lean.yml) [![PALOMAR verification](https://github.com/Sobral-Aelson/EndpointFN-lean/actions/workflows/palomar.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-lean/actions/workflows/palomar.yml)
 
-This Lean 4 formalization proves pointwise Taylor estimates and interior gradient bounds for $L^p$-viscosity solutions of $F(D^2u)=f$ with finite $p\gt n$ and $\alpha \le 1-n/p$. The main theorem [`EndpointFN.endpoint_family`](EndpointFN/Frozen/EndpointFamily.lean) chooses one admissible homogeneous exponent $\alpha$ and decay constant $H$ for both regimes. It does not assert that $\alpha$ is optimal.
+[Paper (PDF)](https://arxiv.org/pdf/2609.16326) · [Blueprint (PDF)](docs/blueprint.pdf) · [Dependency graph (HTML)](docs/dependencies.html) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md) · [Proof sources](NOTICE.md)
+
+## Main estimates
+
+We prove pointwise Taylor estimates and interior gradient bounds for $L^p$-viscosity solutions of $F(D^2u)=f$ with finite $p\gt n$ and $\alpha \le 1-n/p$. The main theorem [`EndpointFN.endpoint_family`](EndpointFN/Frozen/EndpointFamily.lean) chooses one admissible homogeneous exponent $\alpha$ and decay constant $H$ for both regimes. It does not assert that $\alpha$ is optimal.
 
 For $0 \lt d \lt R$, the Taylor remainder has a factor $d^{1+\alpha}$. The remaining dependence on distance is
 
@@ -115,6 +118,6 @@ The [cone lower bound](EndpointFN/Profile/SourceCone.lean) treats the actual sou
 
 ## Citation and license
 
-Please cite the paper above when using its results. [Citation metadata](CITATION.cff) includes the preferred reference.
+Please cite the paper above when using its results. The authors submitted [arXiv:2609.16326](https://arxiv.org/abs/2609.16326) on 14 September 2026. [Citation metadata](CITATION.cff) includes the preferred reference.
 
 The [Apache License 2.0](LICENSE) covers the original repository code and documentation. The paper remains separate. Third-party materials retain their own licenses and notices, as detailed in [NOTICE.md](NOTICE.md).
