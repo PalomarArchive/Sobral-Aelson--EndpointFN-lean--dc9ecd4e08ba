@@ -1,0 +1,31 @@
+name: Lean build and audit
+
+"on":
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Build the proofs and audit all twenty-one results
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-lean
+        with:
+          cache-name: lean
+      - name: Build the library and proof module with warnings as errors
+        run: lake --no-cache --wfail --fail-fast build EndpointFN Examples Solution
+      - name: Audit all library and example declarations
+        run: lake env lean -DwarningAsError=true scripts/CheckAxioms.lean
+      - name: Check sources, metadata, definition equality and the 21 proof dependencies
+        run: ruby scripts/check-palomar.rb --lean
+      - name: Replay the library and supplementary examples
+        run: lake env leanchecker --verbose EndpointFN Examples

@@ -1,0 +1,183 @@
+version: "v0.4"
+
+project:
+  name: "Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations"
+  description: >-
+    For n ≥ 2 and fixed ellipticity bounds we choose one admissible homogeneous
+    decay pair α, H. For finite p > n with α ≤ 1 − n/p we prove pointwise Taylor
+    estimates and interior gradient estimates for continuous Lᵖ-viscosity
+    solutions of F(D²u) = f with normalized uniformly elliptic F and f in Lᵖ.
+    The same pair works in both regimes. When
+    α < 1 − n/p the correction to the power bound is logarithmic. At equality
+    it is exponential in the square root of a logarithmic weight. We also prove
+    the underlying Campanato estimates and analyze critical integrability for
+    logarithmic perturbations of homogeneous singular profiles.
+  authors: [Aelson Sobral, Eduardo V. Teixeira]
+  responsible_maintainers: [Aelson Sobral]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.AP]
+  msc2020: [35B65, 35J60, 35D40, 35B45, 35J15]
+
+sources:
+  - title: "Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations"
+    authors: [Aelson Sobral, Eduardo V. Teixeira]
+    id: "arXiv:2609.16326v1"
+    location: "https://arxiv.org/abs/2609.16326v1"
+    type: paper
+    relationship: formalizes
+    note: >-
+      Sections 2–7 of the author-supplied manuscript, with the two corrections
+      and nine grouped deviations in docs/ERRATA-AND-DEVIATIONS.md. These
+      concern the formalization. The submitted manuscript is unchanged.
+
+related_formalizations:
+  - id: "https://github.com/BehroozMoosavi/tugofwar_formalization/tree/94c4126a1080ccd50ab845e25a6da8dab25a31b3"
+    relationship: adapts
+    note: "Behrooz Moosavi’s proof of Alexandrov’s theorem for convex functions."
+  - id: "https://github.com/lean-dojo/PDEAtlas/tree/5300436219a68f880bcf0f57e45d7e4ad179e660"
+    relationship: adapts
+    note: "PDEAtlas arguments for contact geometry, barriers and measure estimates."
+  - id: "Earlier work on degenerate elliptic equations (NOTICE.md, Earlier formalizations)"
+    relationship: adapts
+    note: "Mollification, reflected tests, translation estimates and nested intervals."
+  - id: "Earlier work in dimension four (NOTICE.md, Earlier formalizations)"
+    relationship: adapts
+    note: "Line restrictions and Hessian arguments extended to arbitrary finite dimension."
+
+status:
+  scope: >-
+    The comparison covers 24 concrete definitions through their use in 21
+    theorems. These include 13 results from the paper, counting the two
+    quantitative remarks, a joint theorem with shared constants and seven
+    supporting results. The eight-dimensional application and counterexamples
+    are verified separately in the repository. We make no claim of optimality
+    of α or a universal obstruction to logarithmic estimates. The illustrations
+    in §7 and the informal discussion in Remark 6.3 are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EndpointFN.Palomar.endpoint_family
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents drafted statements, developed proofs in Lean 4 and Mathlib,
+        adapted existing libraries and checked elaboration and dependencies.
+        The original development did not record a complete model history.
+      prompting_notes: >-
+        Preserve the manuscript, isolate mathematical corrections, submit the
+        exact statements for author review and prove the approved interfaces.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents prepared the comparison modules, checked the declaration types
+        against the approved interfaces and reviewed the source correspondence.
+  notes: >-
+    The maintainer chose the scope and approved the mathematical conventions
+    and corrections. Lean checks the proofs. The formalization uses Lean 4.35.0
+    and the Mathlib revision in lake-manifest.json.
+
+fidelity:
+  divergences: >-
+    In Proposition 7.1 the general C² multiplier is nonnegative. In the scalar
+    Lᵖ test following it, equality p(1 − α) = n is admissible exactly when
+    p(m − 1) < −1. Neither correction changes the estimates in §§4–5.
+    At the critical p a lower bound on a cone proves failure of local strong
+    Lᵖ at m = 1 and local weak Lᵖ for m > 1 for the first logarithmic source.
+    The iterated-log profile has a specified zero extension at the origin.
+    We choose one admissible decay pair, use finite exponents with explicit
+    ranges, compare the two zero-data solution notions and spell out the
+    domain and modulus conventions. We include the center and open-ball
+    estimates, prove localized gradient bounds and quantify the subclass
+    estimates in Remarks 4.2 and 5.2. See docs/ERRATA-AND-DEVIATIONS.md.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Separate agent reviews compared definitions, hypotheses, dependence of
+    constants and conclusions with the manuscript and the approved corrections.
+    The maintainer reviewed the mathematical scope and decisions. This record
+    makes no claim of external human peer review.
+
+alignment:
+  namespace: EndpointFN.Palomar
+  results:
+    - source: "Common constants in §§2–5"
+      lean: EndpointFN.Palomar.endpoint_family
+      original: EndpointFN.endpoint_family
+    - source: "Theorem 2.2"
+      lean: EndpointFN.Palomar.homogeneous_estimate
+      original: EndpointFN.homogeneous_estimate
+    - source: "Lemma 3.1"
+      lean: EndpointFN.Palomar.homogeneous_replacement
+      original: EndpointFN.homogeneous_replacement
+    - source: "Lemma 3.2"
+      lean: EndpointFN.Palomar.two_scale
+      original: EndpointFN.two_scale
+    - source: "Theorem 4.1"
+      lean: EndpointFN.Palomar.pointwise_log
+      original: EndpointFN.pointwise_log
+    - source: "Remark 4.2"
+      lean: EndpointFN.Palomar.class_pointwise_log
+      original: EndpointFN.class_pointwise_log
+    - source: "Lemma 4.4"
+      lean: EndpointFN.Palomar.gradient_of_expansions
+      original: EndpointFN.gradient_of_expansions
+    - source: "Corollary 4.5"
+      lean: EndpointFN.Palomar.interior_gradient_log
+      original: EndpointFN.interior_gradient_log
+    - source: "Theorem 5.1"
+      lean: EndpointFN.Palomar.pointwise_critical
+      original: EndpointFN.pointwise_critical
+    - source: "Remark 5.2"
+      lean: EndpointFN.Palomar.class_pointwise_critical
+      original: EndpointFN.class_pointwise_critical
+    - source: "Corollary 5.3"
+      lean: EndpointFN.Palomar.interior_gradient_critical
+      original: EndpointFN.interior_gradient_critical
+    - source: "Theorem 6.1"
+      lean: EndpointFN.Palomar.campanato_log
+      original: EndpointFN.campanato_log
+    - source: "Theorem 6.2"
+      lean: EndpointFN.Palomar.campanato_critical
+      original: EndpointFN.campanato_critical
+    - source: "Proposition 7.1 with sign correction"
+      lean: EndpointFN.Palomar.singular_profile_test
+      original: EndpointFN.singular_profile_test
+    - source: "§2, a.e. source invariance"
+      lean: EndpointFN.Palomar.V3_ae_invariance
+      original: EndpointFN.Foundation.V3_ae_invariance
+    - source: "§§2–3, zero-data equivalence"
+      lean: EndpointFN.Palomar.V3_zero_equivalence
+      original: EndpointFN.Foundation.V3_zero_equivalence
+    - source: "Introduction and Theorem 4.1, open balls"
+      lean: EndpointFN.Palomar.Intro_ball_log
+      original: EndpointFN.Endpoint.Intro_ball_log
+    - source: "Introduction and Theorem 5.1, open balls"
+      lean: EndpointFN.Palomar.Intro_ball_critical
+      original: EndpointFN.Endpoint.Intro_ball_critical
+    - source: "Corollary 4.5, localized"
+      lean: EndpointFN.Palomar.D3_local_log
+      original: EndpointFN.Endpoint.D3_local_log
+    - source: "Corollary 5.3, localized"
+      lean: EndpointFN.Palomar.D3_local_critical
+      original: EndpointFN.Endpoint.D3_local_critical
+    - source: "Scalar test following Proposition 7.1, including equality"
+      lean: EndpointFN.Palomar.S4_radial_criterion
+      original: EndpointFN.Analysis.S4_radial_criterion
+
+acknowledgements: >-
+  The project uses Lean and Mathlib. NOTICE.md identifies the adapted proofs,
+  the changes to those proofs and the applicable third-party notices.

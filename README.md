@@ -3,9 +3,11 @@
 **[arXiv:2609.16326](https://arxiv.org/abs/2609.16326) · [Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations](https://arxiv.org/pdf/2609.16326)**  
 Aelson Sobral and Eduardo V. Teixeira · Submitted 14 September 2026
 
+[![Lean build and audit](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/lean.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/lean.yml) [![PALOMAR verification](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/palomar.yml/badge.svg)](https://github.com/Sobral-Aelson/EndpointFN-Public/actions/workflows/palomar.yml)
+
 [Blueprint (PDF)](docs/blueprint.pdf) · [Dependency graph (HTML)](docs/dependencies.html) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md) · [Proof sources](NOTICE.md)
 
-This Lean 4 formalization proves pointwise Taylor estimates and interior gradient bounds for viscosity solutions of $F(D^2u)=f$. The main theorem [`EndpointFN.endpoint_family`](EndpointFN/Frozen/EndpointFamily.lean) chooses one admissible homogeneous exponent $\alpha$ and decay constant $H$ for both regimes. It does not assert that $\alpha$ is optimal.
+This Lean 4 formalization proves pointwise Taylor estimates and interior gradient bounds for $L^p$-viscosity solutions of $F(D^2u)=f$ with finite $p\gt n$ and $\alpha \le 1-n/p$. The main theorem [`EndpointFN.endpoint_family`](EndpointFN/Frozen/EndpointFamily.lean) chooses one admissible homogeneous exponent $\alpha$ and decay constant $H$ for both regimes. It does not assert that $\alpha$ is optimal.
 
 For $0 \lt d \lt R$, the Taylor remainder has a factor $d^{1+\alpha}$. The remaining dependence on distance is
 
@@ -29,7 +31,7 @@ lake env leanchecker --verbose EndpointFN Examples
 
 The first command fetches Mathlib’s precompiled cache and can be skipped when dependencies are already built. To build only the main library, run `lake build EndpointFN`. The two checks above require both targets.
 
-The [axiom audit](scripts/CheckAxioms.lean) checks the inventory of 294 library modules and five example modules, including their private declarations. It rejects unsafe or partial declarations, project axioms and any dependency on an axiom outside `propext`, `Classical.choice` and `Quot.sound`. There are no admitted proofs or draft results. Lean’s `leanchecker` replays each project module against its imports using the Lean kernel.
+The [axiom audit](scripts/CheckAxioms.lean) checks the inventory of 294 library modules and five example modules, including their private declarations. It rejects unsafe or partial declarations, project axioms and any dependency on an axiom outside `propext`, `Classical.choice` and `Quot.sound`. The library and examples have no admitted proofs. Lean’s `leanchecker` replays each project module against its imports using the Lean kernel.
 
 To inspect the main results in a Lean file, try
 
@@ -41,6 +43,46 @@ import EndpointFN
 #check EndpointFN.Analysis.S4_radial_criterion
 #print axioms EndpointFN.pointwise_critical
 ```
+
+## PALOMAR comparison
+
+[Challenge.lean](Challenge.lean) imports only Mathlib. It gives 24 definitions and
+21 theorem statements in `EndpointFN.Palomar`. Each theorem ends in a deliberate
+`sorry`. [Solution.lean](Solution.lean) uses the same definitions and statements
+and supplies the proofs from `EndpointFN`. Import the two comparison modules in
+separate Lean sessions because they declare the same names.
+
+The [configuration](comparator.json) selects all 21 results, beginning with
+`EndpointFN.Palomar.endpoint_family`. They comprise the 13 results in
+[From the paper to Lean](#from-the-paper-to-lean), the shared choice of constants and seven supporting results. The
+[metadata](formalization.yaml) maps each name to its original proof and records
+the scope, authorship, automation and review. The eight-dimensional application
+and the counterexamples remain available in the library and examples.
+
+| Supporting statements | Original proofs |
+| --- | --- |
+| Changing the source on a null set and the zero-data equivalence | [`V3_ae_invariance`](EndpointFN/Foundation/Viscosity.lean), [`V3_zero_equivalence`](EndpointFN/Foundation/ZeroEquation.lean) |
+| The two pointwise estimates on open balls | [`Intro_ball_log`, `Intro_ball_critical`](EndpointFN/Endpoint/Pointwise.lean) |
+| The two localized gradient estimates | [`D3_local_log`, `D3_local_critical`](EndpointFN/Endpoint/Localized.lean) |
+| The corrected integrability test for the scalar profile | [`S4_radial_criterion`](EndpointFN/Analysis/Radial.lean) |
+
+After the library build, check the comparison files separately. Only the first
+command should report the 21 placeholder warnings.
+
+```bash
+lake build Challenge
+lake --wfail build Solution
+ruby scripts/check-palomar.rb --lean
+```
+
+The [consistency check](scripts/check-palomar.rb) uses Ruby's standard library.
+Run it without `--lean` for a source and metadata check before building. With
+`--lean` it also checks definition equality and the axiom dependencies of all
+21 proofs. On Linux with working bubblewrap user namespaces, run
+`lake comparator --config comparator.json` for the sandboxed comparison and
+Lean kernel replay. The manual [verification workflow](.github/workflows/palomar.yml)
+also invokes con-ron and NanoDa through a temporary copy of the configuration.
+The workflows check this repository. Their badges do not indicate registration.
 
 ## From the paper to Lean
 
@@ -75,4 +117,4 @@ The [cone lower bound](EndpointFN/Profile/SourceCone.lean) treats the actual sou
 
 Please cite the paper above when using its results. [Citation metadata](CITATION.cff) includes the preferred reference.
 
-The Lean code is distributed under the [Apache License 2.0](LICENSE). See [NOTICE.md](NOTICE.md) for authorship, modifications and dependency licenses. The code license does not extend to the paper or the accompanying exposition.
+The [Apache License 2.0](LICENSE) covers the original repository code and documentation. The paper remains separate. Third-party materials retain their own licenses and notices, as detailed in [NOTICE.md](NOTICE.md).

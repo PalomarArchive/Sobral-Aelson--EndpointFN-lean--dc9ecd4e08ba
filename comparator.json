@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EndpointFN.Palomar.endpoint_family",
+    "EndpointFN.Palomar.homogeneous_estimate",
+    "EndpointFN.Palomar.homogeneous_replacement",
+    "EndpointFN.Palomar.two_scale",
+    "EndpointFN.Palomar.pointwise_log",
+    "EndpointFN.Palomar.class_pointwise_log",
+    "EndpointFN.Palomar.gradient_of_expansions",
+    "EndpointFN.Palomar.interior_gradient_log",
+    "EndpointFN.Palomar.pointwise_critical",
+    "EndpointFN.Palomar.class_pointwise_critical",
+    "EndpointFN.Palomar.interior_gradient_critical",
+    "EndpointFN.Palomar.campanato_log",
+    "EndpointFN.Palomar.campanato_critical",
+    "EndpointFN.Palomar.singular_profile_test",
+    "EndpointFN.Palomar.V3_ae_invariance",
+    "EndpointFN.Palomar.V3_zero_equivalence",
+    "EndpointFN.Palomar.Intro_ball_log",
+    "EndpointFN.Palomar.Intro_ball_critical",
+    "EndpointFN.Palomar.D3_local_log",
+    "EndpointFN.Palomar.D3_local_critical",
+    "EndpointFN.Palomar.S4_radial_criterion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

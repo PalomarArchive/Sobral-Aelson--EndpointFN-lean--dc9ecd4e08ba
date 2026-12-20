@@ -1,6 +1,6 @@
 # Proof sources and acknowledgments
 
-The mathematical source is Aelson Sobral and Eduardo V. Teixeira, [*Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations*](https://arxiv.org/abs/2609.16326). The [Apache License 2.0](LICENSE) covers the Lean code. The paper is separate.
+The mathematical source is Aelson Sobral and Eduardo V. Teixeira, [*Endpoint Differentiability Moduli for Fully Nonlinear Elliptic Equations*](https://arxiv.org/abs/2609.16326). The [Apache License 2.0](LICENSE) covers the original repository code and documentation. The paper is separate.
 
 ## Alexandrov’s theorem
 

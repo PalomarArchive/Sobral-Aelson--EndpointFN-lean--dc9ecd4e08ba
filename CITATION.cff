@@ -4,7 +4,10 @@ type: software
 title: "EndpointFN"
 version: "0.1.0"
 authors:
-  - name: "EndpointFN contributors"
+  - family-names: "Sobral"
+    given-names: "Aelson"
+  - family-names: "Teixeira"
+    given-names: "Eduardo V."
 license: Apache-2.0
 preferred-citation:
   type: article

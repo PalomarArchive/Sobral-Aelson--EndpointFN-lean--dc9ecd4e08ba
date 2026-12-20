@@ -1,0 +1,90 @@
+name: PALOMAR Verification
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palomar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  library:
+    uses: ./.github/workflows/lean.yml
+
+  compare:
+    name: Compare statements and independently replay the proofs
+    needs: library
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-lean
+        with:
+          cache-name: comparator
+      - name: Build the two modules separately
+        run: |
+          set -euo pipefail
+          lake --no-cache --wfail --fail-fast build Solution
+          # Each Challenge statement has one deliberate proof hole.
+          lake --no-cache --fail-fast build Challenge 2>&1 | tee "$RUNNER_TEMP/challenge.log"
+          test "$(grep -c 'warning:' "$RUNNER_TEMP/challenge.log")" -eq 21
+          test "$(grep -c 'declaration uses `sorry`' "$RUNNER_TEMP/challenge.log")" -eq 21
+          df -h .
+      - name: Prepare the Comparator sandbox on this disposable Ubuntu runner
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap apparmor
+          if ! bwrap --ro-bind / / --unshare-all -- /usr/bin/true 2>/dev/null; then
+            # Grant user namespaces to the runner's bubblewrap executable only.
+            if test -f /etc/apparmor.d/bwrap; then
+              sudo apparmor_parser -r /etc/apparmor.d/bwrap
+            else
+              sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            fi
+            bwrap --ro-bind / / --unshare-all -- /usr/bin/true
+          fi
+      - name: Run Comparator with Lean, NanoDa and con-ron
+        env:
+          TMPDIR: /tmp
+        run: |
+          set -euo pipefail
+          prefix="$(lean --print-prefix)"
+          for tool in leanexport leanchecker nanoda_bin con-ron; do
+            test -x "$prefix/bin/$tool"
+          done
+          # Palomar supplies the independent kernels. Keep the submitted JSON portable.
+          config="$(mktemp)"
+          trap 'rm -f "$config"' EXIT
+          python3 - "$prefix" "$config" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          tools = Path(sys.argv[1]) / "bin"
+          cfg = json.loads(Path("comparator.json").read_text())
+          cfg["external_kernels"] = {
+              "nanoda": [str(tools / "nanoda_bin")],
+              "con-ron": [str(tools / "con-ron")],
+          }
+          Path(sys.argv[2]).write_text(json.dumps(cfg))
+          PY
+          # Force a fresh Challenge build inside the sandbox.
+          for dir in .lake/build/lib/lean .lake/build/ir; do
+            if test -d "$dir"; then
+              find "$dir" -maxdepth 1 -type f -name 'Challenge.*' -delete
+            fi
+          done
+          lake comparator --config "$config"

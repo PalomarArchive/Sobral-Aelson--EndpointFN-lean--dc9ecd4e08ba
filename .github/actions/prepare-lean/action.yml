@@ -1,0 +1,42 @@
+name: Prepare Lean on Ubuntu
+description: Check disk capacity, install pinned Lean, fetch Mathlib and reuse project builds.
+inputs:
+  cache-name:
+    description: Key for this workflow's project build.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Make room for Mathlib, the project and both exports
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted && "$RUNNER_OS" == Linux ]]; then
+          # Only remove unrelated SDKs from this disposable GitHub VM.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+        fi
+        df -h .
+        if (( $(df -Pk . | awk 'NR == 2 {print $4}') < 20971520 )); then
+          echo "::error::Less than 20 GiB free for the Lean build and exports."
+          exit 1
+        fi
+
+    - name: Install Lean and fetch the pinned Mathlib cache
+      uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+      with:
+        auto-config: "false"
+        build: "false"
+        test: "false"
+        lint: "false"
+        use-github-cache: "false"
+        use-mathlib-cache: "true"
+
+    - name: Cache project builds for this commit
+      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      with:
+        path: .lake/build
+        key: endpointfn-${{ inputs.cache-name }}-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+        restore-keys: |
+          endpointfn-comparator-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          endpointfn-lean-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
